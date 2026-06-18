@@ -1066,13 +1066,9 @@ async function getRecos() {
   }, 2000);
 
   try {
-    const res = await fetch('https://thingproxy.freeboard.io/fetch/https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/proxy', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': SESSION_API_KEY,
-        'anthropic-version': '2023-06-01',
-      },
+      headers: { 'Content-Type': 'application/json', 'x-api-key': SESSION_API_KEY },
       body: JSON.stringify({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 1500,
@@ -1262,9 +1258,7 @@ function showKeyModal() {
 }
 function saveKey() {
   const k = document.getElementById('cm-key-input').value.trim();
-  if (!k.startsWith('sk-ant')) {
-    document.getElementById('cm-key-input').style.borderColor='#FA320A'; return;
-  }
+  if (!k.startsWith('sk-ant')) { document.getElementById('cm-key-input').style.borderColor='#FA320A'; return; }
   SESSION_API_KEY = k;
   sessionStorage.setItem('cm_api_key', k);
   document.getElementById('cm-key-overlay').classList.remove('on');
